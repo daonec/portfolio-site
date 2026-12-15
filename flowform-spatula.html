@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowform Spatula | Daone Choi</title><meta name="description" content="Flowform Spatula: a case study by Daone Choi."><meta property="og:title" content="Flowform Spatula | Daone Choi"><meta property="og:description" content="Flowform Spatula: a case study by Daone Choi."><meta property="og:image" content="img/card_flowform.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121315'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='600' fill='%23f1f2f4' text-anchor='middle'>DC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f1f2f4;--ink:#121315;--muted:#737880;--rule:#d1d3d8;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;animation:pagein .6s var(--ease) both}
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body.leaving{opacity:0;transition:opacity .25s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1520px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+header{position:sticky;top:0;z-index:20;background:rgba(241,242,244,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 1px 0 var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:500;font-size:17px}
+nav{display:flex;gap:32px;font-size:16px}
+nav a{color:var(--muted);position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:0;font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:8px 0}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding:clamp(48px,9vw,110px) 0 clamp(40px,6vw,80px)}
+.intro h1{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(52px,9vw,112px);letter-spacing:-.045em;line-height:.95}
+.intro p{max-width:440px;color:var(--muted);font-size:19px;line-height:1.45}
+.head{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:20px;margin-bottom:40px;font-size:17px}
+.head span{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 16px;padding-bottom:140px}
+.card .img{overflow:hidden;border-radius:4px;aspect-ratio:752/540;background:#e4e6ea}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease),filter .3s}
+.card:hover img{transform:scale(1.035);filter:brightness(.95)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font-size:19px}
+.cap .n{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);margin-right:14px}
+.cap .c{font-size:15px;color:var(--muted);transition:color .2s;white-space:nowrap}
+.cap .c::after{content:attr(data-c)}
+.card:hover .cap .c{color:var(--ink)}
+.card:hover .cap .c::after{content:"View  \2192"}
+.stack img{display:block;width:100%;height:auto}
+.stack.m{display:none}
+.next{display:flex;justify-content:space-between;align-items:end;gap:24px;border-top:1px solid var(--ink);padding:24px 0 0;margin:120px 0 140px}
+.next small{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.next h3{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(30px,5vw,56px);letter-spacing:-.04em;margin-top:12px;transition:transform .4s var(--ease)}
+.next .arrow{display:inline-block;transition:transform .4s var(--ease)}
+.next:hover .arrow{transform:translateX(10px)}
+.next .thumb{width:40%;aspect-ratio:752/420;overflow:hidden;border-radius:4px}
+.next .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.next:hover .thumb img{transform:scale(1.04)}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;padding-top:56px;padding-bottom:40px}
+footer h2{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(36px,5vw,56px);letter-spacing:-.05em;line-height:1.05}
+footer .links{display:flex;gap:48px;flex-wrap:wrap}
+footer .links small{display:block;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+footer .links a{font-size:17px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+footer .links a:hover{background-size:100% 1px}
+.copy{width:100%;display:flex;justify-content:space-between;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:56px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){body{animation:none}.reveal{opacity:1;transform:none;transition:none}.card img,.next h3,.next .arrow,.next .thumb img,nav a::after{transition:none}}
+@media (max-width:760px){
+ .stack.d{display:none}.stack.m{display:block}
+ .stack-wrap{padding:0}
+ .grid{grid-template-columns:1fr;gap:40px}
+ .intro h1{font-size:56px}
+ .next{flex-direction:column;align-items:stretch;margin:72px 0 80px}.next .thumb{width:100%}
+ footer h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
+ footer h2 br{display:none}
+ footer .links{flex-direction:column;gap:16px;width:100%}
+ .menu-btn{display:block}
+ nav{position:absolute;top:72px;right:0;left:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px clamp(20px,5vw,64px) 16px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .25s var(--ease)}
+ nav.open{opacity:1;transform:none;pointer-events:auto}
+ nav a{padding:12px 0;font-size:18px}
+ nav a::after{display:none}
+}
+</style></head><body>
+<!--
+  DC loading screen — 최다원 → D·C
+  ------------------------------------------------------------
+  How to use: paste this whole block right after the opening <body> tag
+  of every page that should show it (or only index.html).
+  It covers the page, draws the mark stroke by stroke, fills it,
+  turns it 90° into DC, fades out and removes itself.
+
+  - Click, tap or press any key to skip.
+  - By default it plays once per visit (sessionStorage).
+  - People with "reduce motion" turned on see no animation.
+  Change the settings in DC_LOADER below.
+-->
+<style>
+  #dc-loader { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+               background: var(--dc-bg, #F0F0EF); transition: opacity .5s ease; cursor: pointer; }
+  #dc-loader svg { width: 42vw; max-width: 150px; height: auto; overflow: visible; }
+  #dc-loader.dc-done { opacity: 0; pointer-events: none; }
+  html.dc-loading, html.dc-loading body { overflow: hidden; }
+</style>
+
+<div id="dc-loader" aria-hidden="true">
+  <svg viewBox="-42 -22 184 184">
+    <g id="dc-turn">
+      <defs>
+        <path id="dc-block" fill-rule="evenodd" d="M0,45 A45,45 0 0,0 90,45 V140 H0Z M45,90 L7.2,132 L82.8,132Z"/>
+        <clipPath id="dc-cL"><rect x="-1" y="44" width="46.5" height="88.5"/></clipPath>
+        <clipPath id="dc-cR"><rect x="44.5" y="44" width="46.5" height="88.5"/></clipPath>
+        <clipPath id="dc-cF"><rect x="-1" y="131.5" width="92" height="9.5"/></clipPath>
+        <clipPath id="dc-wL"><rect id="dc-rL" x="-1"   y="44"    width="46.5" height="0"/></clipPath>
+        <clipPath id="dc-wR"><rect id="dc-rR" x="44.5" y="44"    width="46.5" height="0"/></clipPath>
+        <clipPath id="dc-wF"><rect id="dc-rF" x="-1"   y="131.5" width="0"    height="9.5"/></clipPath>
+        <clipPath id="dc-wB"><rect id="dc-rB" x="89"   y="0"     width="12"   height="0"/></clipPath>
+      </defs>
+      <g id="dc-fills">
+        <g clip-path="url(#dc-wL)"><use href="#dc-block" xlink:href="#dc-block" clip-path="url(#dc-cL)"/></g>
+        <g clip-path="url(#dc-wR)"><use href="#dc-block" xlink:href="#dc-block" clip-path="url(#dc-cR)"/></g>
+        <g clip-path="url(#dc-wF)"><use href="#dc-block" xlink:href="#dc-block" clip-path="url(#dc-cF)"/></g>
+        <g clip-path="url(#dc-wB)"><rect x="89.6" y="0" width="10.4" height="140"/></g>
+      </g>
+      <g id="dc-strokes" fill="none" stroke-linecap="round"></g>
+    </g>
+  </svg>
+</div>
+
+<script>
+(function () {
+  var DC_LOADER = {
+    background: '#f1f2f4',   // page colour behind the mark
+    ink: '#111111',          // mark colour
+    guide: '#B5B5B5',        // construction circle colour
+    speed: 1.3,              // 1 = about 7 s, 1.5 = about 4.7 s, 2 = about 3.5 s
+    oncePerSession: true,    // false = play on every page load
+    turn: true               // false = stay upright (최다원), no turn into DC
+  };
+
+  var root = document.getElementById('dc-loader');
+  if (!root) return;
+  var html = document.documentElement;
+  if (root.parentNode !== html) html.appendChild(root); // escape body transform so position:fixed uses the viewport
+
+  function remove() { html.classList.remove('dc-loading'); if (root.parentNode) root.parentNode.removeChild(root); }
+
+  var played = false;
+  try { played = DC_LOADER.oncePerSession && sessionStorage.getItem('dc-loader-played'); } catch (e) {}
+  if (played) { remove(); return; }
+  try { sessionStorage.setItem('dc-loader-played', '1'); } catch (e) {}
+
+  html.classList.add('dc-loading');
+  root.style.setProperty('--dc-bg', DC_LOADER.background);
+
+  var NS = 'http://www.w3.org/2000/svg';
+  // [kind, x1, y1, x2, y2, start (s), duration (s)] — upright coordinates, hand-drawn order
+  var STROKES = [
+    ['keep',   13.18, 13.18, 90, 90,  0.20, 0.65], //  1 사선
+    ['sketch', 0, 90, 90, 90,         0.95, 0.30], //  2 원·삼각형이 맞닿는 가로선
+    ['sketch', 45, 90, 0, 140,        1.25, 0.30], //  3 ㅅ 왼다리
+    ['sketch', 45, 90, 90, 140,       1.55, 0.30], //  4 ㅅ 오른다리
+    ['sketch', 0, 45, 0, 140,         1.85, 0.30], //  5 왼쪽 세로변
+    ['sketch', 0, 140, 100, 140,      2.15, 0.30], //  6 바닥
+    ['sketch', 100, 0, 100, 140,      2.50, 0.35], //  7 바 바깥선
+    ['sketch', 0, 132, 90, 132,       2.90, 0.25], //  8 바닥 안쪽선
+    ['sketch', 90, 0, 90, 140,        3.15, 0.30], //  9 바 안쪽선
+    ['guide',  0, 0, 0, 0,            3.45, 0.65]  // 10 원 (구성선)
+  ];
+  var FILLS = [['dc-rL', 'y', 88.5, 4.20, .4], ['dc-rR', 'y', 88.5, 4.60, .4], ['dc-rF', 'x', 92, 5.00, .3], ['dc-rB', 'y', 141, 5.25, .4]];
+  var FADE = [5.50, 0.45], TURN = [6.05, 0.80];
+  var END = DC_LOADER.turn ? 7.0 : 6.1;
+
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function prog(t, s, d) { return ease(Math.min(1, Math.max(0, (t - s) / d))); }
+
+  document.getElementById('dc-fills').setAttribute('fill', DC_LOADER.ink);
+  var g = document.getElementById('dc-strokes');
+  var els = STROKES.map(function (s) {
+    var el, len;
+    if (s[0] === 'guide') {
+      el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', 'M6.03,22.5 A45,45 0 0,0 83.97,67.5 A45,45 0 0,0 6.03,22.5');
+      el.setAttribute('stroke', DC_LOADER.guide);
+      el.setAttribute('stroke-width', '0.7');
+      len = 2 * Math.PI * 45;
+    } else {
+      el = document.createElementNS(NS, 'line');
+      el.setAttribute('x1', s[1]); el.setAttribute('y1', s[2]); el.setAttribute('x2', s[3]); el.setAttribute('y2', s[4]);
+      el.setAttribute('stroke', DC_LOADER.ink);
+      el.setAttribute('stroke-width', s[0] === 'keep' ? '4' : '1.2');
+      if (s[0] === 'keep') el.setAttribute('stroke-linecap', 'butt');
+      len = Math.hypot(s[3] - s[1], s[4] - s[2]);
+    }
+    el.setAttribute('stroke-dasharray', len + ' ' + len);
+    el.setAttribute('stroke-dashoffset', len);
+    g.appendChild(el);
+    return { el: el, len: len, s: s };
+  });
+  var rects = FILLS.map(function (f) { return { el: document.getElementById(f[0]), f: f }; });
+  var turn = document.getElementById('dc-turn');
+
+  function paint(t) {
+    els.forEach(function (o) {
+      o.el.setAttribute('stroke-dashoffset', o.len * (1 - prog(t, o.s[5], o.s[6])));
+      if (o.s[0] !== 'keep') o.el.setAttribute('opacity', 1 - prog(t, FADE[0], FADE[1]));
+    });
+    rects.forEach(function (r) {
+      r.el.setAttribute(r.f[1] === 'y' ? 'height' : 'width', r.f[2] * prog(t, r.f[3], r.f[4]));
+    });
+    var a = DC_LOADER.turn ? 90 * prog(t, TURN[0], TURN[1]) : 0;
+    turn.setAttribute('transform', 'rotate(' + a + ' 50 70)');
+  }
+
+  var raf = 0, t0 = 0, finished = false;
+  function finish() {
+    if (finished) return; finished = true;
+    cancelAnimationFrame(raf);
+    paint(END);
+    root.classList.add('dc-done');
+    html.classList.remove('dc-loading');
+    setTimeout(remove, 600);
+  }
+  function frame(now) {
+    if (!t0) t0 = now;
+    var t = (now - t0) / 1000 * DC_LOADER.speed;
+    paint(t);
+    if (t >= END + 0.3) finish(); else raf = requestAnimationFrame(frame);
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { paint(END); setTimeout(finish, 600); }
+  else raf = requestAnimationFrame(frame);
+
+  // click, tap or any key skips to the end
+  root.addEventListener('click', finish);
+  window.addEventListener('keydown', finish, { once: true });
+})();
+</script>
+<!-- /DC loading screen -->
+
+<header><div class="wrap"><a class="logo" href="index.html">Daone Choi</a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="index.html" class="on">Work</a><a href="explorations.html" class="">Explorations</a><a href="about.html" class="">About</a><a href="resume.pdf" target="_blank">Résumé</a></nav></div></header>
+<main><div class="wrap"><div class="stack d"><img src="img/flowform-spatula/d_01.jpg" width="1520" height="2000" alt="" loading="eager" decoding="async"><img src="img/flowform-spatula/d_02.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/d_03.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/d_04.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/d_05.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/d_06.jpg" width="1520" height="1442" alt="" loading="lazy" decoding="async"></div><div class="stack m"><img src="img/flowform-spatula/m_01.jpg" width="700" height="2400" alt="" loading="eager" decoding="async"><img src="img/flowform-spatula/m_02.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_03.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_04.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_05.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_06.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_07.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_08.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_09.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/flowform-spatula/m_10.jpg" width="700" height="1905" alt="" loading="lazy" decoding="async"></div><a class="next" href="conch-tiles.html"><div><small>Next project</small><h3>Conch Tiles <span class="arrow">→</span></h3><div style="color:var(--muted);margin-top:8px">Product</div></div><div class="thumb"><img src="img/card_conch.jpg" alt="Conch Tiles" loading="lazy"></div></a></div></main>
+<footer><div class="wrap"><h2>Let’s make<br> something.</h2><div class="links"><div><small>Email</small><a href="mailto:daonec@andrew.cmu.edu">daonec@andrew.cmu.edu</a></div><div><small>Elsewhere</small><a href="https://www.linkedin.com/in/daonechoi" target="_blank" rel="noopener">LinkedIn</a></div><div><small>Résumé</small><a href="resume.pdf" target="_blank">Download PDF</a></div></div>
+<div class="copy"><span>© 2026 Daone Choi</span><a href="#" data-top>Back to top</a></div></div></footer><script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
+const mb=document.querySelector('.menu-btn'),nv=document.querySelector('nav');mb&&mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.textContent=o?'Close':'Menu';mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('a[href$=".html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,220)}));
+addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
+document.querySelectorAll('[data-top]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}));
+</script></body></html>
