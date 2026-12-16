@@ -1,0 +1,333 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Board Stool | Daone Choi</title><meta name="description" content="Four Board Stool: a case study by Daone Choi."><meta property="og:title" content="Four Board Stool | Daone Choi"><meta property="og:description" content="Four Board Stool: a case study by Daone Choi."><meta property="og:image" content="img/card_stool.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121315'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='600' fill='%23f1f2f4' text-anchor='middle'>DC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f1f2f4;--ink:#121315;--muted:#737880;--rule:#d1d3d8;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;animation:pagein .6s var(--ease) both}
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body.leaving{opacity:0;transition:opacity .25s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1520px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+header{position:sticky;top:0;z-index:20;background:rgba(241,242,244,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 1px 0 var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:500;font-size:17px;display:inline-flex;align-items:center;line-height:0}.logo-mark{display:block;height:20px;width:auto}
+nav{display:flex;gap:32px;font-size:16px}
+nav a{color:var(--muted);position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:0;font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:8px 0}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding:clamp(48px,9vw,110px) 0 clamp(40px,6vw,80px)}
+.intro h1{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(52px,9vw,112px);letter-spacing:-.045em;line-height:.95}
+.intro p{max-width:440px;color:var(--muted);font-size:19px;line-height:1.45}
+.head{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:20px;margin-bottom:40px;font-size:17px}
+.head span{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 16px;padding-bottom:140px}
+.card .img{overflow:hidden;border-radius:4px;aspect-ratio:752/540;background:#e4e6ea}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease),filter .3s}
+.card:hover img{transform:scale(1.035);filter:brightness(.95)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font-size:19px}
+.cap .n{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);margin-right:14px}
+.cap .c{font-size:15px;color:var(--muted);transition:color .2s;white-space:nowrap}
+.cap .c::after{content:attr(data-c)}
+.card:hover .cap .c{color:var(--ink)}
+.card:hover .cap .c::after{content:"View  \2192"}
+.stack img{display:block;width:100%;height:auto}
+.stack.m{display:none}
+.next{display:flex;justify-content:space-between;align-items:end;gap:24px;border-top:1px solid var(--ink);padding:24px 0 0;margin:120px 0 140px}
+.next small{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.next h3{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(30px,5vw,56px);letter-spacing:-.04em;margin-top:12px;transition:transform .4s var(--ease)}
+.next .arrow{display:inline-block;transition:transform .4s var(--ease)}
+.next:hover .arrow{transform:translateX(10px)}
+.next .thumb{width:40%;aspect-ratio:752/420;overflow:hidden;border-radius:4px}
+.next .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.next:hover .thumb img{transform:scale(1.04)}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;padding-top:56px;padding-bottom:40px}
+footer h2{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(36px,5vw,56px);letter-spacing:-.05em;line-height:1.05}
+footer .links{display:flex;gap:48px;flex-wrap:wrap}
+footer .links small{display:block;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+footer .links a{font-size:17px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+footer .links a:hover{background-size:100% 1px}
+.copy{width:100%;display:flex;justify-content:space-between;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:56px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){body{animation:none}.reveal{opacity:1;transform:none;transition:none}.card img,.next h3,.next .arrow,.next .thumb img,nav a::after{transition:none}}
+@media (max-width:760px){
+ .stack.d{display:none}.stack.m{display:block}
+ .stack-wrap{padding:0}
+ .grid{grid-template-columns:1fr;gap:40px}
+ .intro h1{font-size:56px}
+ .next{flex-direction:column;align-items:stretch;margin:72px 0 80px}.next .thumb{width:100%}
+ footer h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
+ footer h2 br{display:none}
+ footer .links{flex-direction:column;gap:16px;width:100%}
+ .menu-btn{display:block}
+ nav{position:absolute;top:72px;right:0;left:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px clamp(20px,5vw,64px) 16px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .25s var(--ease)}
+ nav.open{opacity:1;transform:none;pointer-events:auto}
+ nav a{padding:12px 0;font-size:18px}
+ nav a::after{display:none}
+}
+
+.small-label{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cs-title{padding:clamp(40px,7vw,80px) 0 clamp(32px,5vw,56px)}
+.cs-title .back{display:inline-block;margin-bottom:24px;transition:color .2s}.cs-title .back:hover{color:var(--ink)}
+.cs-title .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.cs-title h1{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(48px,8vw,104px);letter-spacing:-.04em;line-height:.95}
+.cs-title p{max-width:440px;color:var(--muted);font-size:18px;line-height:1.5}
+.cs-hero{background:#e4e6ea;border-radius:4px;display:flex;justify-content:center;align-items:center;gap:clamp(10px,3.5vw,56px);padding:clamp(32px,7vw,110px) 16px}
+.phone{width:clamp(96px,21vw,320px);aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:clamp(10px,1.8vw,26px);box-shadow:0 14px 36px rgba(18,19,21,.13);display:block;background:#fff}
+.cs-overview{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:clamp(48px,7vw,96px)}
+.specs div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.specs dt{padding-top:2px}
+.cs-overview .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55}
+.cs-sec{padding-top:clamp(88px,12vw,160px)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2,.spread h2{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+.sec-head p{font-size:17px;line-height:1.65;color:#45474e}
+.spread{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:clamp(32px,5vw,96px);align-items:start}
+.spread.flip{grid-template-columns:1fr minmax(260px,400px)}.spread.flip .txt{order:2}
+.spread .txt p{font-size:17px;line-height:1.65;color:#45474e;margin-top:20px}
+.spread .dash{width:28px;height:3px;background:var(--ink);margin-top:20px}
+.spread .kw{margin-top:20px}
+.pics{display:flex;gap:clamp(12px,2vw,30px);justify-content:center;align-items:flex-start}
+.pics img{display:block;border-radius:clamp(8px,1.2vw,16px);box-shadow:0 14px 36px rgba(18,19,21,.13);min-width:0}
+.pics img:nth-child(even){margin-top:60px}
+.caption{text-align:center;margin-top:28px}
+.full{display:block;width:100%;height:auto;border-radius:4px}
+.browser{background:#e4e6ea;border-radius:4px;padding:clamp(24px,6vw,90px) clamp(12px,7vw,200px) 0;overflow:hidden}
+.browser .win{height:clamp(240px,48vw,820px);overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 14px 36px rgba(18,19,21,.13)}
+.browser img{width:100%;display:block}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.refl p{font-size:clamp(18px,1.6vw,21px);line-height:1.6}
+@media (max-width:760px){
+ .cs-overview,.sec-head,.refl{grid-template-columns:1fr}
+ .specs div{grid-template-columns:110px 1fr}
+ .spread,.spread.flip{grid-template-columns:1fr}.spread.flip .txt{order:0}
+ .pics{flex-wrap:wrap}.pics img:nth-child(even){margin-top:0}
+ .pics{justify-content:center}.pics img.t{width:calc(50% - 6px)!important;max-width:none!important}
+ .pics img.w{width:100%!important;max-width:none!important}
+}
+
+.ab{display:grid;grid-template-columns:minmax(0,585fr) minmax(0,839fr);gap:96px;padding:clamp(40px,7vw,110px) 0 clamp(64px,8vw,120px);align-items:start}
+.ab .portrait{width:100%;aspect-ratio:585/588;object-fit:cover;border-radius:4px;display:block}
+.ab .hi{font-size:17px;margin-bottom:24px}
+.ab .bio p{font-size:17px;line-height:1.65;color:#45474e;margin-bottom:16px}
+.ab .prev{font-size:17px;line-height:1.65;color:#45474e;margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+.ab .cv{display:inline-block;margin-top:14px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.ab .rows{margin-top:44px}
+.ab .rows .small-label{margin-bottom:8px}
+.ab .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5}
+.ab .row span:last-child{color:var(--muted)}
+.pol-hint{margin-top:12px;text-align:center}
+.table{position:relative;aspect-ratio:585/630;margin:0}
+.pol{position:absolute;background:#fcfbf8;border-radius:3px;box-shadow:0 2px 4px rgba(18,19,21,.06),0 12px 28px rgba(18,19,21,.12);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s, scale .2s}
+.pol img{position:absolute;top:6.76%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pol.w{aspect-ratio:372/296}.pol.w img{left:4.03%;width:91.94%;height:72.3%}
+.pol.m{aspect-ratio:186/296}.pol.m img{left:7.53%;width:84.95%;height:71.96%}
+.pol.s{aspect-ratio:248/296}.pol.s img{left:6.85%;width:86.29%;height:72.3%}
+.pol.lift{cursor:grabbing;scale:1.04;box-shadow:0 4px 8px rgba(18,19,21,.08),0 24px 48px rgba(18,19,21,.18)}
+.zoom{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(241,242,244,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
+.zoom.on{opacity:1;pointer-events:auto}
+.zoom .pol.w{width:min(90vw,106vh)}.zoom .pol.m{width:min(90vw,53vh)}.zoom .pol.s{width:min(90vw,70vh)}
+.zoom .pol{position:relative;cursor:zoom-out;scale:.92;rotate:0deg;transition:scale .3s cubic-bezier(.2,.8,.2,1)}
+.zoom.on .pol{scale:1}
+@media (max-width:760px){
+ .ab{grid-template-columns:1fr;gap:28px}
+ .ab .row{grid-template-columns:1fr;gap:2px}
+ .table{aspect-ratio:350/380}
+}
+
+.cs-hero-img{display:block;width:100%;height:auto;border-radius:4px}
+.jrow{display:flex;gap:clamp(10px,1.6vw,24px);margin-top:clamp(10px,1.6vw,24px)}
+.jrow:first-child{margin-top:0}
+.jrow figure{flex:var(--r) 1 0;aspect-ratio:var(--r);margin:0;min-width:0}
+.jrow img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 10px 28px rgba(18,19,21,.10)}
+.spread.wide{grid-template-columns:minmax(260px,400px) 1fr}
+@media (max-width:760px){.jrow{flex-wrap:wrap}.jrow figure{flex:1 1 calc(50% - 6px)}}
+</style></head><body>
+<!--
+  DC loading screen — 최다원 → D·C
+  ------------------------------------------------------------
+  How to use: paste this whole block right after the opening <body> tag
+  of every page that should show it (or only index.html).
+  It covers the page, draws the mark stroke by stroke, fills it,
+  turns it 90° into DC, fades out and removes itself.
+
+  - Click, tap or press any key to skip.
+  - By default it plays once per visit (sessionStorage).
+  - People with "reduce motion" turned on see no animation.
+  Change the settings in DC_LOADER below.
+-->
+<style>
+  #dc-loader { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+               background: var(--dc-bg, #F0F0EF); transition: opacity .5s ease; cursor: pointer; }
+  #dc-loader svg { width: 42vw; max-width: 150px; height: auto; overflow: visible; }
+  #dc-loader.dc-done { opacity: 0; pointer-events: none; }
+  html.dc-loading, html.dc-loading body { overflow: hidden; }
+</style>
+
+<div id="dc-loader" aria-hidden="true">
+  <svg viewBox="-42 -22 184 184">
+    <g id="dc-turn">
+      <defs>
+        <path id="dc-block" fill-rule="evenodd" d="M0,45 A45,45 0 0,0 90,45 V140 H0Z M45,90 L7.2,132 L82.8,132Z"/>
+        <clipPath id="dc-cL"><rect x="-1" y="44" width="46.5" height="88.5"/></clipPath>
+        <clipPath id="dc-cR"><rect x="44.5" y="44" width="46.5" height="88.5"/></clipPath>
+        <clipPath id="dc-cF"><rect x="-1" y="131.5" width="92" height="9.5"/></clipPath>
+        <clipPath id="dc-wL"><rect id="dc-rL" x="-1"   y="44"    width="46.5" height="0"/></clipPath>
+        <clipPath id="dc-wR"><rect id="dc-rR" x="44.5" y="44"    width="46.5" height="0"/></clipPath>
+        <clipPath id="dc-wF"><rect id="dc-rF" x="-1"   y="131.5" width="0"    height="9.5"/></clipPath>
+        <clipPath id="dc-wB"><rect id="dc-rB" x="89"   y="0"     width="12"   height="0"/></clipPath>
+      </defs>
+      <g id="dc-fills">
+        <g clip-path="url(#dc-wL)"><use href="#dc-block" xlink:href="#dc-block" clip-path="url(#dc-cL)"/></g>
+        <g clip-path="url(#dc-wR)"><use href="#dc-block" xlink:href="#dc-block" clip-path="url(#dc-cR)"/></g>
+        <g clip-path="url(#dc-wF)"><use href="#dc-block" xlink:href="#dc-block" clip-path="url(#dc-cF)"/></g>
+        <g clip-path="url(#dc-wB)"><rect x="89.6" y="0" width="10.4" height="140"/></g>
+      </g>
+      <g id="dc-strokes" fill="none" stroke-linecap="round"></g>
+    </g>
+  </svg>
+</div>
+
+<script>
+(function () {
+  var DC_LOADER = {
+    background: '#f1f2f4',   // page colour behind the mark
+    ink: '#111111',          // mark colour
+    guide: '#B5B5B5',        // construction circle colour
+    speed: 1.3,              // 1 = about 7 s, 1.5 = about 4.7 s, 2 = about 3.5 s
+    oncePerSession: true,    // false = play on every page load
+    turn: true               // false = stay upright (최다원), no turn into DC
+  };
+
+  var root = document.getElementById('dc-loader');
+  if (!root) return;
+  var html = document.documentElement;
+  if (root.parentNode !== html) html.appendChild(root); // escape body transform so position:fixed uses the viewport
+
+  function remove() { html.classList.remove('dc-loading'); if (root.parentNode) root.parentNode.removeChild(root); }
+
+  var played = false;
+  try { played = DC_LOADER.oncePerSession && sessionStorage.getItem('dc-loader-played'); } catch (e) {}
+  if (played) { remove(); return; }
+  try { sessionStorage.setItem('dc-loader-played', '1'); } catch (e) {}
+
+  html.classList.add('dc-loading');
+  root.style.setProperty('--dc-bg', DC_LOADER.background);
+
+  var NS = 'http://www.w3.org/2000/svg';
+  // [kind, x1, y1, x2, y2, start (s), duration (s)] — upright coordinates, hand-drawn order
+  var STROKES = [
+    ['keep',   13.18, 13.18, 90, 90,  0.20, 0.65], //  1 사선
+    ['sketch', 0, 90, 90, 90,         0.95, 0.30], //  2 원·삼각형이 맞닿는 가로선
+    ['sketch', 45, 90, 0, 140,        1.25, 0.30], //  3 ㅅ 왼다리
+    ['sketch', 45, 90, 90, 140,       1.55, 0.30], //  4 ㅅ 오른다리
+    ['sketch', 0, 45, 0, 140,         1.85, 0.30], //  5 왼쪽 세로변
+    ['sketch', 0, 140, 100, 140,      2.15, 0.30], //  6 바닥
+    ['sketch', 100, 0, 100, 140,      2.50, 0.35], //  7 바 바깥선
+    ['sketch', 0, 132, 90, 132,       2.90, 0.25], //  8 바닥 안쪽선
+    ['sketch', 90, 0, 90, 140,        3.15, 0.30], //  9 바 안쪽선
+    ['guide',  0, 0, 0, 0,            3.45, 0.65]  // 10 원 (구성선)
+  ];
+  var FILLS = [['dc-rL', 'y', 88.5, 4.20, .4], ['dc-rR', 'y', 88.5, 4.60, .4], ['dc-rF', 'x', 92, 5.00, .3], ['dc-rB', 'y', 141, 5.25, .4]];
+  var FADE = [5.50, 0.45], TURN = [6.05, 0.80];
+  var END = DC_LOADER.turn ? 7.0 : 6.1;
+
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function prog(t, s, d) { return ease(Math.min(1, Math.max(0, (t - s) / d))); }
+
+  document.getElementById('dc-fills').setAttribute('fill', DC_LOADER.ink);
+  var g = document.getElementById('dc-strokes');
+  var els = STROKES.map(function (s) {
+    var el, len;
+    if (s[0] === 'guide') {
+      el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', 'M6.03,22.5 A45,45 0 0,0 83.97,67.5 A45,45 0 0,0 6.03,22.5');
+      el.setAttribute('stroke', DC_LOADER.guide);
+      el.setAttribute('stroke-width', '0.7');
+      len = 2 * Math.PI * 45;
+    } else {
+      el = document.createElementNS(NS, 'line');
+      el.setAttribute('x1', s[1]); el.setAttribute('y1', s[2]); el.setAttribute('x2', s[3]); el.setAttribute('y2', s[4]);
+      el.setAttribute('stroke', DC_LOADER.ink);
+      el.setAttribute('stroke-width', s[0] === 'keep' ? '4' : '1.2');
+      if (s[0] === 'keep') el.setAttribute('stroke-linecap', 'butt');
+      len = Math.hypot(s[3] - s[1], s[4] - s[2]);
+    }
+    el.setAttribute('stroke-dasharray', len + ' ' + len);
+    el.setAttribute('stroke-dashoffset', len);
+    g.appendChild(el);
+    return { el: el, len: len, s: s };
+  });
+  var rects = FILLS.map(function (f) { return { el: document.getElementById(f[0]), f: f }; });
+  var turn = document.getElementById('dc-turn');
+
+  function paint(t) {
+    els.forEach(function (o) {
+      o.el.setAttribute('stroke-dashoffset', o.len * (1 - prog(t, o.s[5], o.s[6])));
+      if (o.s[0] !== 'keep') o.el.setAttribute('opacity', 1 - prog(t, FADE[0], FADE[1]));
+    });
+    rects.forEach(function (r) {
+      r.el.setAttribute(r.f[1] === 'y' ? 'height' : 'width', r.f[2] * prog(t, r.f[3], r.f[4]));
+    });
+    var a = DC_LOADER.turn ? 90 * prog(t, TURN[0], TURN[1]) : 0;
+    turn.setAttribute('transform', 'rotate(' + a + ' 50 70)');
+  }
+
+  var raf = 0, t0 = 0, finished = false;
+  function finish() {
+    if (finished) return; finished = true;
+    cancelAnimationFrame(raf);
+    paint(END);
+    root.classList.add('dc-done');
+    html.classList.remove('dc-loading');
+    setTimeout(remove, 600);
+  }
+  function frame(now) {
+    if (!t0) t0 = now;
+    var t = (now - t0) / 1000 * DC_LOADER.speed;
+    paint(t);
+    if (t >= END + 0.3) finish(); else raf = requestAnimationFrame(frame);
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { paint(END); setTimeout(finish, 600); }
+  else raf = requestAnimationFrame(frame);
+
+  // click, tap or any key skips to the end
+  root.addEventListener('click', finish);
+  window.addEventListener('keydown', finish, { once: true });
+})();
+</script>
+<!-- /DC loading screen -->
+
+<header><div class="wrap"><a class="logo" href="index.html" aria-label="Daone Choi, home"><svg class="logo-mark" viewBox="0 0 140 100" width="28" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M95,0 A45,45 0 0,0 95,90 L0,90 L0,0 Z M50,45 L8,7.2 L8,82.8 Z"/><rect x="0" y="89.6" width="140" height="10.4"/><line x1="126.82" y1="13.18" x2="63.18" y2="76.82" stroke="currentColor" stroke-width="4"/></svg></a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="index.html" class="on">Work</a><a href="explorations.html" class="">Explorations</a><a href="about.html" class="">About</a><a href="resume.pdf" target="_blank">Résumé</a></nav></div></header>
+<main class="wrap">
+<section class="cs-title"><a class="back small-label" href="index.html">← All work</a><div class="row"><h1>Four Board Stool</h1><p>One poplar board, cut into four pieces and joined at right angles.</p></div></section>
+<img class="cs-hero-img" src="img/fbs/hero.jpg" alt="The finished Four Board Stool">
+<section class="cs-overview reveal"><dl class="specs"><div><dt class="small-label">Type</dt><dd>Class project</dd></div><div><dt class="small-label">Year</dt><dd>2026</dd></div><div><dt class="small-label">Process</dt><dd>Sketching · Scale models · Machining · Joinery</dd></div><div><dt class="small-label">Tools</dt><dd>Poplar, jointer, planer, chop saw, bandsaw, router, drill press</dd></div></dl>
+<p class="lead">The brief was a geoform: an additive construction of flat planes that meet at right angles. The whole stool had to come from one 60 by 8 inch poplar board, cut into four pieces, with no pierced cuts or holes through the form. I worked through sketches and quarter scale models to find how four boards could lock together, then drew every machine step before building it in the wood shop. The result is a stool for a perched seat, with a tall back that holds a bag and an open base that works as a shelf.</p></section>
+<section class="cs-sec reveal"><div class="spread"><div class="txt"><div class="small-label">01</div><h2>The brief</h2><div class="dash"></div><p>The prompt was a geoform: flat planes joined at right angles, arranged as primary, secondary and supporting surfaces. Everything had to come from one 60 by 8 inch poplar board cut into four pieces. No piece could have a pierced cut or hole, so each board had to enter and leave the form through its edges.</p><div class="small-label kw">Geoform / 4 boards / 90° joints</div></div><div><div class="jrow"><figure style="--r:1.2534"><img src="img/fbs/notes.jpg" width="1400" height="1117" alt="" loading="lazy"></figure><figure style="--r:1.4737"><img src="img/fbs/concept.jpg" width="1400" height="950" alt="" loading="lazy"></figure></div></div></div><div class="small-label caption">Geoform notes  |  committed concept</div></section>
+<section class="cs-sec reveal"><div class="spread flip"><div class="txt"><div class="small-label">02</div><h2>Form studies</h2><div class="dash"></div><p>I sketched at quarter scale, where the board became 15 by 2 inches, and tested how four rectangles could stack, interlock and cantilever. Treating the pieces like Tetris shapes helped me see which notches would let one board slide into another.</p><div class="small-label kw">1/4 scale / Interlocking / Cantilever</div></div><div><div class="jrow"><figure style="--r:1.3170"><img src="img/fbs/quarter.jpg" width="1400" height="1063" alt="" loading="lazy"></figure><figure style="--r:1.3579"><img src="img/fbs/tetris.jpg" width="1400" height="1031" alt="" loading="lazy"></figure></div></div></div><div class="small-label caption">Quarter scale sketches  |  Tetris studies</div></section>
+<section class="cs-sec reveal"><div class="sec-head"><div><div class="small-label">03</div><h2>Models</h2></div><p>Small white study models answered what sketches could not. I asked whether the boards should share one height, whether the seat needed a gap underneath, and how to make the form feel less symmetric. A notch in the tall back turned into a place to hang a backpack.</p></div><div class="jrow"><figure style="--r:0.7650"><img src="img/fbs/mod1.jpg" width="1071" height="1400" alt="" loading="lazy"></figure><figure style="--r:0.6771"><img src="img/fbs/mod2.jpg" width="948" height="1400" alt="" loading="lazy"></figure><figure style="--r:0.7386"><img src="img/fbs/mod3.jpg" width="1034" height="1400" alt="" loading="lazy"></figure><figure style="--r:0.6964"><img src="img/fbs/mod4.jpg" width="975" height="1400" alt="" loading="lazy"></figure></div><div class="small-label caption">Quarter scale study models  |  questions for the next round</div></section>
+<section class="cs-sec reveal"><div class="sec-head"><div><div class="small-label">04</div><h2>Four boards</h2></div><p>With the form committed, I drew each board on its own: a 16 by 8 inch seat, a 17.5 inch back and two legs, all cut from the same length. I compared T, L and U joints and used U shaped grooves so the boards lock into each other instead of relying on holes.</p></div><div class="jrow"><figure style="--r:1.2911"><img src="img/fbs/b1.jpg" width="1100" height="852" alt="" loading="lazy"></figure><figure style="--r:1.4398"><img src="img/fbs/b2.jpg" width="1100" height="764" alt="" loading="lazy"></figure><figure style="--r:1.4286"><img src="img/fbs/b3.jpg" width="1100" height="770" alt="" loading="lazy"></figure></div><div class="jrow"><figure style="--r:1.2731"><img src="img/fbs/b4.jpg" width="1100" height="864" alt="" loading="lazy"></figure><figure style="--r:1.2941"><img src="img/fbs/b5.jpg" width="1100" height="850" alt="" loading="lazy"></figure><figure style="--r:1.2557"><img src="img/fbs/b6.jpg" width="1100" height="876" alt="" loading="lazy"></figure></div><div class="small-label caption">Committed form  |  board by board drawings with dimensions</div></section>
+<section class="cs-sec reveal"><div class="sec-head"><div><div class="small-label">05</div><h2>Fabrication</h2></div><p>Before each cut I drew the machine step in my sketchbook: the jointer and planer to square and thickness the poplar, the chop saw to cut the four lengths, the bandsaw for the notches, a router for the grooves and the drill press for the nail holes.</p></div><div class="jrow"><figure style="--r:1.2687"><img src="img/fbs/f1.jpg" width="1100" height="867" alt="" loading="lazy"></figure><figure style="--r:1.4628"><img src="img/fbs/f2.jpg" width="1100" height="752" alt="" loading="lazy"></figure><figure style="--r:1.3614"><img src="img/fbs/f3.jpg" width="1100" height="808" alt="" loading="lazy"></figure></div><div class="jrow"><figure style="--r:1.4570"><img src="img/fbs/f4.jpg" width="1100" height="755" alt="" loading="lazy"></figure><figure style="--r:1.6082"><img src="img/fbs/f5.jpg" width="1100" height="684" alt="" loading="lazy"></figure><figure style="--r:1.3906"><img src="img/fbs/f6.jpg" width="1100" height="791" alt="" loading="lazy"></figure><figure style="--r:1.2687"><img src="img/fbs/f7.jpg" width="1100" height="867" alt="" loading="lazy"></figure></div><div class="small-label caption">Machine steps drawn before each cut</div></section>
+<section class="cs-sec reveal"><div class="sec-head"><div><div class="small-label">06</div><h2>Final design</h2></div><p>The finished stool supports a perched sitting position. The tall back doubles as a hook for a bag, and the open base holds books like a small shelf. All four pieces come from the one board, with about 2 inches left over.</p></div><div class="jrow"><figure style="--r:1.5340"><img src="img/fbs/sit.jpg" width="1600" height="1043" alt="" loading="lazy"></figure><figure style="--r:1.4995"><img src="img/fbs/shelf.jpg" width="1600" height="1067" alt="" loading="lazy"></figure></div><div class="jrow"><figure style="--r:1.5592"><img src="img/fbs/sheet.jpg" width="2186" height="1402" alt="" loading="lazy"></figure></div><div class="small-label caption">Seated  |  used as a shelf  |  rendering and technical drawings</div></section>
+<section class="cs-sec reveal"><div class="refl"><div><div class="small-label">07</div><h2 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin-top:10px">Reflection</h2></div><p>The one board, no holes rule shaped every decision. Each notch and groove had to do structural work, and the length left after the seat and legs decided how tall the back could be. Drawing every machine step before I cut let me catch problems on paper instead of in the poplar. Next time I would test the joints at full size earlier, since quarter scale models showed the form but not how tight a groove needs to be.</p></div></section>
+<a class="next" href="ladybug-lunch-rush.html"><div><small>Next project</small><h3>Ladybug Lunch Rush <span class="arrow">→</span></h3><div style="color:var(--muted);margin-top:8px">Product · Game</div></div><div class="thumb"><img src="img/card_ladybug.jpg" alt="Ladybug Lunch Rush" loading="lazy"></div></a>
+</main>
+<footer><div class="wrap"><h2>Let’s make<br> something.</h2><div class="links"><div><small>Email</small><a href="mailto:daonec@andrew.cmu.edu">daonec@andrew.cmu.edu</a></div><div><small>Elsewhere</small><a href="https://www.linkedin.com/in/daonechoi" target="_blank" rel="noopener">LinkedIn</a></div><div><small>Résumé</small><a href="resume.pdf" target="_blank">Download PDF</a></div></div>
+<div class="copy"><span>© 2026 Daone Choi</span><a href="#" data-top>Back to top</a></div></div></footer><script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
+const mb=document.querySelector('.menu-btn'),nv=document.querySelector('nav');mb&&mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.textContent=o?'Close':'Menu';mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('a[href$=".html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,220)}));
+addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
+document.querySelectorAll('[data-top]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}));
+</script></body></html>
