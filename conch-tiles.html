@@ -13,7 +13,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;background:rgba(241,242,244,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s ease}
 header.scrolled{box-shadow:0 1px 0 var(--rule)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-.logo{font-weight:500;font-size:17px;display:inline-flex;align-items:center;line-height:0}.logo-mark{display:block;height:20px;width:auto}
+.logo{display:inline-flex;align-items:center;color:#111111;line-height:0}
 nav{display:flex;gap:32px;font-size:16px}
 nav a{color:var(--muted);position:relative;transition:color .2s}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -71,6 +71,133 @@ footer .links a:hover{background-size:100% 1px}
  nav.open{opacity:1;transform:none;pointer-events:auto}
  nav a{padding:12px 0;font-size:18px}
  nav a::after{display:none}
+}
+
+.small-label{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cs-title{padding:clamp(40px,7vw,80px) 0 clamp(32px,5vw,56px)}
+.cs-title .back{display:inline-block;margin-bottom:24px;transition:color .2s}.cs-title .back:hover{color:var(--ink)}
+.cs-title .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.cs-title h1{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(48px,8vw,104px);letter-spacing:-.04em;line-height:.95}
+.cs-title p{max-width:440px;color:var(--muted);font-size:18px;line-height:1.5}
+.cs-hero{background:#e4e6ea;border-radius:4px;display:flex;justify-content:center;align-items:center;gap:clamp(10px,3.5vw,56px);padding:clamp(32px,7vw,110px) 16px}
+.phone{width:clamp(96px,21vw,320px);aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:clamp(10px,1.8vw,26px);box-shadow:0 14px 36px rgba(18,19,21,.13);display:block;background:#fff}
+.cs-overview{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:clamp(48px,7vw,96px)}
+.specs div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.specs dt{padding-top:2px}
+.cs-overview .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55}
+.cs-sec{padding-top:clamp(88px,12vw,160px)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2,.spread h2{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+.sec-head p{font-size:17px;line-height:1.65;color:#45474e}
+.spread{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:clamp(32px,5vw,96px);align-items:start}
+.spread.flip{grid-template-columns:1fr minmax(260px,400px)}.spread.flip .txt{order:2}
+.spread .txt p{font-size:17px;line-height:1.65;color:#45474e;margin-top:20px}
+.spread .dash{width:28px;height:3px;background:var(--ink);margin-top:20px}
+.spread .kw{margin-top:20px}
+.pics{display:flex;gap:clamp(12px,2vw,30px);justify-content:center;align-items:flex-start}
+.pics img{display:block;border-radius:clamp(8px,1.2vw,16px);box-shadow:0 14px 36px rgba(18,19,21,.13);min-width:0}
+.pics img:nth-child(even){margin-top:60px}
+.caption{text-align:center;margin-top:28px}
+.full{display:block;width:100%;height:auto;border-radius:4px}
+.browser{background:#e4e6ea;border-radius:4px;padding:clamp(24px,6vw,90px) clamp(12px,7vw,200px) 0;overflow:hidden}
+.browser .win{height:clamp(240px,48vw,820px);overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 14px 36px rgba(18,19,21,.13)}
+.browser img{width:100%;display:block}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.refl p{font-size:clamp(18px,1.6vw,21px);line-height:1.6}
+@media (max-width:760px){
+ .cs-overview,.sec-head,.refl{grid-template-columns:1fr}
+ .specs div{grid-template-columns:110px 1fr}
+ .spread,.spread.flip{grid-template-columns:1fr}.spread.flip .txt{order:0}
+ .pics{flex-wrap:wrap}.pics img:nth-child(even){margin-top:0}
+ .pics{justify-content:center}.pics img.t{width:calc(50% - 6px)!important;max-width:none!important}
+ .pics img.w{width:100%!important;max-width:none!important}
+}
+
+.ab{display:grid;grid-template-columns:minmax(0,585fr) minmax(0,839fr);gap:96px;padding:clamp(40px,7vw,110px) 0 clamp(64px,8vw,120px);align-items:start}
+.ab .portrait{width:100%;aspect-ratio:585/588;object-fit:cover;border-radius:4px;display:block}
+.ab .hi{font-size:17px;margin-bottom:24px}
+.ab .bio p{font-size:17px;line-height:1.65;color:#45474e;margin-bottom:16px}
+.ab .prev{font-size:17px;line-height:1.65;color:#45474e;margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+.ab .cv{display:inline-block;margin-top:14px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.ab .rows{margin-top:44px}
+.ab .rows .small-label{margin-bottom:8px}
+.ab .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5}
+.ab .row span:last-child{color:var(--muted)}
+.pol-hint{margin-top:12px;text-align:center}
+.table{position:relative;aspect-ratio:585/630;margin:0}
+.pol{position:absolute;background:#fcfbf8;border-radius:3px;box-shadow:0 2px 4px rgba(18,19,21,.06),0 12px 28px rgba(18,19,21,.12);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s, scale .2s}
+.pol img{position:absolute;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pol img.ph{top:6.76%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pol.w{aspect-ratio:372/296}.pol.w img.ph{left:4.03%;width:91.94%;height:72.3%}
+.pol.m{aspect-ratio:186/273}.pol.m img.ph{left:7.53%;width:84.95%;top:7.33%;height:78.02%}
+.pol.s{aspect-ratio:248/296}.pol.s img.ph{left:6.85%;width:86.29%;height:72.3%}
+.pol img.hcap{height:auto;margin:0}
+.pol.lift{cursor:grabbing;scale:1.04;box-shadow:0 4px 8px rgba(18,19,21,.08),0 24px 48px rgba(18,19,21,.18)}
+.zoom{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(241,242,244,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
+.zoom.on{opacity:1;pointer-events:auto}
+.zoom .pol.w{width:min(90vw,106vh)}.zoom .pol.m{width:min(90vw,53vh)}.zoom .pol.s{width:min(90vw,70vh)}
+.zoom .pol{position:relative;cursor:zoom-out;scale:.92;rotate:0deg;transition:scale .3s cubic-bezier(.2,.8,.2,1)}
+.zoom.on .pol{scale:1}
+@media (max-width:760px){
+ .ab{grid-template-columns:1fr;gap:28px}
+ .ab .row{grid-template-columns:1fr;gap:2px}
+ .table{aspect-ratio:350/351}
+}
+
+.cs-hero-img{display:block;width:100%;height:auto;border-radius:4px}
+.jrow{display:flex;gap:clamp(10px,1.6vw,24px);margin-top:clamp(10px,1.6vw,24px)}
+.jrow:first-child{margin-top:0}
+.jrow figure{flex:var(--r) 1 0;aspect-ratio:var(--r);margin:0;min-width:0}
+.jrow img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 10px 28px rgba(18,19,21,.10)}
+.spread.wide{grid-template-columns:minmax(260px,400px) 1fr}
+@media (max-width:760px){.jrow{flex-wrap:wrap}.jrow figure{flex:1 1 calc(50% - 6px)}}
+
+.lbl-line{position:relative;height:20px;margin:clamp(10px,1.4vw,18px) 0 0}
+.lbl-line span{position:absolute;top:0;white-space:nowrap}
+.jrow figure video{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;background:#1c1c1e}
+.sec-caption{text-align:center;margin-top:28px}
+.sec-head.solo{margin-bottom:0}
+@media (max-width:760px){.lbl-line{height:auto}.lbl-line span{position:static;display:block;white-space:normal;margin-top:4px}}
+/* nudge */
+.n-panel{background:#e4e6ea;border-radius:4px;display:flex;justify-content:center;gap:clamp(10px,3.5vw,56px);padding:clamp(28px,6vw,100px) 12px}
+.n-panel img{width:clamp(96px,21vw,320px);height:auto;border-radius:clamp(10px,1.8vw,26px);box-shadow:0 14px 36px rgba(18,19,21,.13)}
+.cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ncard{background:#fff;border-radius:8px;padding:22px 22px 26px}
+.ncard h3{font-size:17px;font-weight:500;margin:12px 0 6px;line-height:1.35}
+.ncard p{font-size:15px;line-height:1.55;color:#45474e}
+.ncard .why{margin-top:10px;color:var(--muted)}
+.steps{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.steps .ncard{flex:1 1 0;min-width:0}
+.steps .arr{align-self:center;color:var(--muted);font-size:18px}
+.branch{margin:22px 0 14px;text-align:center}
+.screens{display:flex;justify-content:center;gap:clamp(12px,1.8vw,24px);flex-wrap:wrap}
+.screens figure{margin:0;width:min(284px,calc(20% - 20px));min-width:150px}
+.screens img{display:block;width:100%;height:auto;border-radius:clamp(14px,1.8vw,26px);box-shadow:0 14px 36px rgba(18,19,21,.13)}
+.screens figcaption{margin-top:14px}
+.screens figcaption b{display:block;font-weight:500;font-size:15px}
+.screens figcaption span{display:block;font-size:14px;line-height:1.5;color:var(--muted);margin-top:3px}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(28px,4vw,48px)}
+.x2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.xbox{background:#fff;border-radius:8px;padding:clamp(14px,1.6vw,24px)}
+.xbox .imgs{display:flex;gap:12px;justify-content:center}
+.xbox .imgs img{min-width:0;max-width:100%;height:auto;border-radius:6px;display:block}
+.xbox h3{font-size:17px;font-weight:500;margin:16px 0 6px}
+.xbox p{font-size:15px;line-height:1.55;color:#45474e}
+.x3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ds .xbox{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.ds .xbox h3{margin-top:0}
+.icon-row{display:flex;gap:20px;align-items:center}
+.icon-row img{width:96px;height:96px;border-radius:22px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.two-col h3{font-size:17px;font-weight:500;margin-bottom:10px}
+.two-col li{font-size:17px;line-height:1.6;color:#45474e;margin:0 0 12px 18px}
+.full-img{display:block;width:100%;height:auto;border-radius:6px}
+@media (max-width:760px){
+ .cards5{grid-template-columns:1fr 1fr}.dgrid{grid-template-columns:1fr 1fr}.x2,.x3,.ds,.two-col{grid-template-columns:1fr}
+ .steps{flex-direction:column}.steps .arr{transform:rotate(90deg)}
+ .screens figure{width:calc(50% - 8px);min-width:0}
+ .ds .xbox{grid-template-columns:1fr}
 }
 </style></head><body>
 <!--
@@ -230,8 +357,10 @@ footer .links a:hover{background-size:100% 1px}
 </script>
 <!-- /DC loading screen -->
 
-<header><div class="wrap"><a class="logo" href="index.html" aria-label="Daone Choi, home"><svg class="logo-mark" viewBox="0 0 140 100" width="28" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M95,0 A45,45 0 0,0 95,90 L0,90 L0,0 Z M50,45 L8,7.2 L8,82.8 Z"/><rect x="0" y="89.6" width="140" height="10.4"/><line x1="126.82" y1="13.18" x2="63.18" y2="76.82" stroke="currentColor" stroke-width="4"/></svg></a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="index.html" class="on">Work</a><a href="explorations.html" class="">Explorations</a><a href="about.html" class="">About</a><a href="resume.pdf" target="_blank">Résumé</a></nav></div></header>
-<main><div class="wrap"><div class="stack d"><img src="img/conch-tiles/da_01.jpg" width="1520" height="2000" alt="" loading="eager" decoding="async"><img src="img/conch-tiles/da_02.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/da_03.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/da_04.jpg" width="1520" height="2000" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/da_05.jpg" width="1520" height="196" alt="" loading="lazy" decoding="async"><video class="cs-video" src="video/conch-tiles.mp4" poster="video/conch-tiles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Final Conch Tiles video"></video><img src="img/conch-tiles/db_01.jpg" width="1520" height="615" alt="" loading="lazy" decoding="async"></div><div class="stack m"><img src="img/conch-tiles/ma_01.jpg" width="700" height="2400" alt="" loading="eager" decoding="async"><img src="img/conch-tiles/ma_02.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/ma_03.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/ma_04.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/ma_05.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/ma_06.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/ma_07.jpg" width="700" height="2400" alt="" loading="lazy" decoding="async"><img src="img/conch-tiles/ma_08.jpg" width="700" height="1872" alt="" loading="lazy" decoding="async"><video class="cs-video" src="video/conch-tiles.mp4" poster="video/conch-tiles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Final Conch Tiles video"></video><img src="img/conch-tiles/mb_01.jpg" width="700" height="1935" alt="" loading="lazy" decoding="async"></div><a class="next" href="clearplate.html"><div><small>Next project</small><h3>ClearPlate <span class="arrow">→</span></h3><div style="color:var(--muted);margin-top:8px">Product & UX</div></div><div class="thumb"><img src="img/card_clearplate.jpg" alt="ClearPlate" loading="lazy"></div></a></div></main>
+<header><div class="wrap"><a class="logo" href="index.html" aria-label="Daone Choi, home"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19 0C16.6131 0 14.3239 0.948211 12.636 2.63604C10.9482 4.32387 10 6.61305 10 9C10 11.3869 10.9482 13.6761 12.636 15.364C14.3239 17.0518 16.6131 18 19 18H0V0H19ZM10 9L1.6 1.44V16.56L10 9Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M28 17.92H0V20H28V17.92Z" fill="currentColor"/><path d="M25.364 2.63603L12.636 15.364" stroke-width="0.8" stroke="currentColor"/></svg></a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="index.html" class="on">Work</a><a href="explorations.html" class="">Explorations</a><a href="about.html" class="">About</a><a href="resume.pdf" target="_blank">Résumé</a></nav></div></header>
+<main class="wrap"><section class="cs-title"><a class="back small-label" href="index.html">← All work</a><div class="row"><h1>Conch Tiles</h1><p>Translating the form of a seashell into a modular, cast tile system.</p></div></section>
+<img class="cs-hero-img" src="img/conch-tiles/x_563-465.jpg" alt="Conch Tiles">
+<section class="cs-overview reveal"><dl class="specs"><div><dt class="small-label">Type</dt><dd>Class project</dd></div><div><dt class="small-label">Year</dt><dd>2026</dd></div><div><dt class="small-label">Course</dt><dd>Design Lab</dd></div><div><dt class="small-label">Duration</dt><dd>1 month</dd></div><div><dt class="small-label">Process</dt><dd>Sketching · Abstraction · Prototyping · Casting</dd></div><div><dt class="small-label">Tools</dt><dd>grey foam, Mold Maker, plaster</dd></div></dl><p class="lead">This project explored how natural forms can be translated into abstract, modular products. Beginning with the observation of a seashell, I investigated how its geometry, rhythm, and surface qualities could be distilled into a repeatable tile system through sketching, digital abstraction, physical prototyping, and casting.</p></section><section class="cs-sec reveal"><div class="spread"><div class="txt"><div class="small-label">01</div><h2>Observation</h2><div class="dash"></div><p>I began by analyzing a conch shell for inspiration, studying its spiral, ridges and surface rhythm, then translating the three-dimensional object into two-dimensional drawings.</p><div class="small-label kw">Geometry / Rhythm / Surface</div></div><div><div class="jrow"><figure style="--r:0.8957"><img src="img/conch-tiles/x_563-619.jpg" width="1056" height="1179" alt="" loading="lazy"></figure><figure style="--r:0.7638"><img src="img/conch-tiles/x_563-620.jpg" width="902" height="1181" alt="" loading="lazy"></figure></div></div></div><div class="small-label sec-caption">Shell study  |  3D → 2D drawings</div></section><section class="cs-sec reveal"><div class="spread flip"><div class="txt"><div class="small-label">02</div><h2>Abstraction</h2><div class="dash"></div><p>I turned the abstracted form into a single tile, then repeated it into a 6×6 pattern to see how it behaved as a surface.</p><div class="small-label kw">Form → Tile → Pattern</div></div><div><div class="jrow"><figure style="--r:0.6737"><img src="img/conch-tiles/x_563-623.jpg" width="836" height="1241" alt="" loading="lazy"></figure><figure style="--r:1.4515"><img src="img/conch-tiles/x_563-624.jpg" width="1408" height="970" alt="" loading="lazy"></figure></div></div></div><div class="small-label sec-caption">Abstracted form  |  6×6 tile pattern</div></section><section class="cs-sec reveal"><div class="spread"><div class="txt"><div class="small-label">03</div><h2>From 2D to 3D</h2><div class="dash"></div><p>After selecting my pattern, I explored how a flat graphic could become a three-dimensional surface. I sketched elevation changes and positive and negative relief, and studied how height and contour change the way light falls across it.</p><div class="small-label kw">Elevation / Relief / Light</div></div><div><div class="jrow"><figure style="--r:0.7500"><img src="img/conch-tiles/x_563-639.jpg" width="726" height="968" alt="" loading="lazy"></figure><figure style="--r:0.7273"><img src="img/conch-tiles/x_563-640.jpg" width="704" height="968" alt="" loading="lazy"></figure><figure style="--r:1.1913"><img src="img/conch-tiles/x_563-641.jpg" width="660" height="554" alt="" loading="lazy"></figure><figure style="--r:1.3636"><img src="img/conch-tiles/x_563-642.jpg" width="660" height="484" alt="" loading="lazy"></figure></div></div></div><div class="small-label sec-caption">Relief sketches  |  positive &amp; negative space</div></section><section class="cs-sec reveal"><div class="spread"><div class="txt"><div class="small-label">04</div><h2>Iteration</h2><div class="dash"></div><p>I developed three rounds of tile designs. To decide which one to cast, I turned every tile into a 6×6 pattern and compared them side by side.</p><div class="small-label kw">3 rounds / 6×6 pattern tests</div></div><div><div class="jrow"><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-651.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-652.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-653.jpg" width="704" height="352" alt="" loading="lazy"></figure></div><div class="jrow"><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-654.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-655.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-656.jpg" width="704" height="352" alt="" loading="lazy"></figure></div><div class="jrow"><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-657.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-658.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-659.jpg" width="704" height="352" alt="" loading="lazy"></figure></div><div class="lbl-line"><span class="small-label" style="left:0.0%">Rounds 2 + 3</span></div><div class="jrow"><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-661.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-662.jpg" width="704" height="352" alt="" loading="lazy"></figure><figure style="--r:2.0000"><img src="img/conch-tiles/x_563-663.jpg" width="704" height="352" alt="" loading="lazy"></figure></div><div class="lbl-line"><span class="small-label" style="left:0.0%">Pattern tests</span></div><div class="jrow"><figure style="--r:2.1333"><img src="img/conch-tiles/x_563-665.jpg" width="704" height="330" alt="" loading="lazy"></figure><figure style="--r:2.1333"><img src="img/conch-tiles/x_563-666.jpg" width="704" height="330" alt="" loading="lazy"></figure><figure style="--r:2.1333"><img src="img/conch-tiles/x_563-667.jpg" width="704" height="330" alt="" loading="lazy"></figure></div><div class="lbl-line"><span class="small-label" style="left:0.0%">↑ Final pick</span></div></div></div><div class="small-label sec-caption">Tile iterations  |  6×6 pattern tests</div></section><section class="cs-sec reveal"><div class="spread flip"><div class="txt"><div class="small-label">05</div><h2>Casting</h2><div class="dash"></div><p>With the final tile selected, I made a mold with Mold Maker and cast a full set of tiles in plaster for the board.</p><div class="small-label kw">Mold / Cast</div></div><div><div class="jrow"><figure style="--r:0.7521"><img src="img/conch-tiles/x_563-672.jpg" width="440" height="585" alt="" loading="lazy"></figure><figure style="--r:0.7521"><img src="img/conch-tiles/x_563-673.jpg" width="440" height="585" alt="" loading="lazy"></figure><figure style="--r:0.7521"><img src="img/conch-tiles/x_563-674.jpg" width="440" height="585" alt="" loading="lazy"></figure><figure style="--r:0.7521"><img src="img/conch-tiles/x_563-675.jpg" width="440" height="585" alt="" loading="lazy"></figure><figure style="--r:0.7521"><img src="img/conch-tiles/x_563-676.jpg" width="440" height="585" alt="" loading="lazy"></figure></div></div></div><div class="small-label sec-caption">Mold making  |  casting</div></section><section class="cs-sec reveal"><div class="sec-head"><div><div class="small-label">06</div><h2>Final design</h2></div><p>The finished tile board. The relief catches light differently across the surface, so the pattern shifts as you move around it.</p></div><div class="jrow"><figure style="--r:1.8182"><img src="img/conch-tiles/x_563-574.jpg" width="1800" height="990" alt="" loading="lazy"></figure></div><div class="lbl-line"><span class="small-label" style="left:0.0%">Final tile board</span></div><div class="jrow"><figure style="--r:1.6530"><img src="img/conch-tiles/x_563-578.jpg" width="1091" height="660" alt="" loading="lazy"></figure><figure style="--r:1.6530"><img src="img/conch-tiles/x_563-580.jpg" width="1091" height="660" alt="" loading="lazy"></figure><figure style="--r:1.6530"><img src="img/conch-tiles/x_563-582.jpg" width="1091" height="660" alt="" loading="lazy"></figure></div><div class="jrow"><figure style="--r:1.5341"><img src="img/conch-tiles/x_563-585.jpg" width="810" height="528" alt="" loading="lazy"></figure><figure style="--r:1.5341"><img src="img/conch-tiles/x_563-587.jpg" width="810" height="528" alt="" loading="lazy"></figure><figure style="--r:1.5341"><img src="img/conch-tiles/x_563-589.jpg" width="810" height="528" alt="" loading="lazy"></figure><figure style="--r:1.5341"><img src="img/conch-tiles/x_563-591.jpg" width="810" height="528" alt="" loading="lazy"></figure></div><div class="lbl-line"><span class="small-label" style="left:0.0%">Detail shots</span></div><div class="jrow"><figure style="--r:1.7778"><video src="video/conch-tiles.mp4" poster="video/conch-tiles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Project video"></video></figure></div></section><section class="cs-sec reveal"><div class="refl"><div><div class="small-label">07</div><h2 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin-top:10px">Reflection</h2></div><div><p>This project taught me that taking inspiration from nature doesn&#x27;t mean copying how it looks, but capturing its essence. I enjoyed the whole progression: from the shell, to an abstract tile, to a pattern, where repeating a single tile created a completely new visual rhythm. The most interesting part was turning the 2D design into 3D and deciding how deep to cut the gray foam that would be cast, because those depths create shadows that shift as the light moves. Casting taught me to be precise with the mixing ratio, since too much of one ingredient made the tiles too firm, and too much water made them shrink as it evaporated. I&#x27;m happy with the overall design. The one thing I would improve is consistency, since casting and sanding left some tiles slightly taller or shorter than others.</p></div></div></section><a class="next" href="clearplate.html"><div><small>Next project</small><h3>ClearPlate <span class="arrow">→</span></h3><div style="color:var(--muted);margin-top:8px">Product & UX</div></div><div class="thumb"><img src="img/card_clearplate.jpg" alt="ClearPlate" loading="lazy"></div></a></main>
 <footer><div class="wrap"><h2>Let’s make<br> something.</h2><div class="links"><div><small>Email</small><a href="mailto:daonec@andrew.cmu.edu">daonec@andrew.cmu.edu</a></div><div><small>Elsewhere</small><a href="https://www.linkedin.com/in/daonechoi" target="_blank" rel="noopener">LinkedIn</a></div><div><small>Résumé</small><a href="resume.pdf" target="_blank">Download PDF</a></div></div>
 <div class="copy"><span>© 2026 Daone Choi</span><a href="#" data-top>Back to top</a></div></div></footer><script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
